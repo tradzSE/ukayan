@@ -56,8 +56,8 @@ export function HomePage() {
 
       {/* Shop by Brand: Minimalist Brand Cards */}
       <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-16 lg:px-10">
-        <div className="mb-6 flex items-center justify-between">
-          <h2 className="font-sans text-xl font-semibold tracking-[-0.02em] text-black sm:text-2xl">
+        <div className="mb-8 flex flex-col items-center gap-2 text-center">
+          <h2 className="font-sans text-2xl font-semibold tracking-[-0.02em] text-black sm:text-3xl">
             Shop by Brand
           </h2>
           <Link
@@ -122,13 +122,13 @@ export function HomePage() {
       {/* New Arrivals */}
       <section className="border-t border-[#e5e5e5] bg-white">
         <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
-          <div className="mb-10 flex items-end justify-between border-b border-black pb-4">
+          <div className="mb-10 flex flex-col items-center gap-2 border-b border-black pb-5 text-center">
             <h2 className="font-sans text-2xl font-semibold tracking-[-0.02em] text-black sm:text-3xl">
               New Arrivals
             </h2>
             <Link
               to="/shop?sort=newest"
-              className="inline-flex items-center gap-1.5 font-sans text-[12px] font-medium uppercase tracking-[0.12em] text-black transition-colors hover:text-[#262626]"
+              className="inline-flex items-center gap-1.5 font-sans text-[12px] font-medium uppercase tracking-[0.12em] text-black transition-opacity hover:opacity-70"
             >
               View All
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
