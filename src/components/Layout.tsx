@@ -74,9 +74,9 @@ export function Layout({ children }: { children: ReactNode }) {
 
       {/* Sticky Navigation Header */}
       <header className="sticky top-0 z-40 border-b border-[#e5e5e5] bg-white">
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10">
-          {/* Left: Mobile Menu + Brand Wordmark */}
-          <div className="flex items-center gap-3">
+        <div className="mx-auto grid h-16 max-w-[1440px] grid-cols-3 items-center px-4 sm:px-6 lg:px-10">
+          {/* Left: Mobile Menu / Desktop Navigation Links */}
+          <div className="flex items-center justify-start">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
@@ -85,6 +85,24 @@ export function Layout({ children }: { children: ReactNode }) {
             >
               <Menu className="h-5 w-5" strokeWidth={1.6} />
             </button>
+            <nav className="hidden items-center gap-6 md:flex lg:gap-7" aria-label="Main navigation">
+              <NavLink to="/" end className={navLinkClass}>
+                Home
+              </NavLink>
+              <NavLink to="/shop" className={navLinkClass}>
+                Shop
+              </NavLink>
+              <NavLink to="/collections" className={navLinkClass}>
+                Collections
+              </NavLink>
+              <NavLink to="/about" className={navLinkClass}>
+                About
+              </NavLink>
+            </nav>
+          </div>
+
+          {/* Center: Brand Wordmark */}
+          <div className="flex items-center justify-center">
             <Link
               to="/"
               className="font-logo text-[28px] font-normal uppercase leading-none tracking-[0.06em] text-black sm:text-[30px]"
@@ -93,24 +111,8 @@ export function Layout({ children }: { children: ReactNode }) {
             </Link>
           </div>
 
-          {/* Center: Navigation Links */}
-          <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
-            <NavLink to="/" end className={navLinkClass}>
-              Home
-            </NavLink>
-            <NavLink to="/shop" className={navLinkClass}>
-              Shop
-            </NavLink>
-            <NavLink to="/collections" className={navLinkClass}>
-              Collections
-            </NavLink>
-            <NavLink to="/about" className={navLinkClass}>
-              About
-            </NavLink>
-          </nav>
-
           {/* Right: Icons */}
-          <div className="flex items-center gap-1 sm:gap-2">
+          <div className="flex items-center justify-end gap-1 sm:gap-2">
             <button
               type="button"
               onClick={() => setSearchOpen(!searchOpen)}
