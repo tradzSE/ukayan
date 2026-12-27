@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -33,6 +34,7 @@ export function App() {
           </Routes>
         </Layout>
       </BrowserRouter>
+      <Analytics />
     </StoreProvider>
   );
 }

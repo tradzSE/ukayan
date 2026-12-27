@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/((?!assets/|images/|sw\\.js).*)", "destination": "/index.html" }
+    { "source": "/((?!assets/|images/|_vercel/|sw\\.js).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
