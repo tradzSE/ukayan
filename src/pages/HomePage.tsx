@@ -72,30 +72,46 @@ export function HomePage() {
 
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-5">
           {[
-            'Nike',
-            'Jordan',
-            'Carhartt',
-            'Dickies',
-            'BAPE',
-            'Supreme',
-            'Champion',
-            'Mizuno',
-            'Stussy',
-            'Uniqlo U',
-          ].map((brandName, idx) => {
+            { name: 'Nike', logo: 'https://cdn.simpleicons.org/nike/000000', logoClass: 'h-7 w-auto' },
+            { name: 'Jordan', logo: 'https://cdn.simpleicons.org/jordan/000000', logoClass: 'h-8 w-auto' },
+            { name: 'Carhartt' },
+            { name: 'Dickies' },
+            { name: 'BAPE' },
+            { name: 'Supreme' },
+            { name: 'Champion' },
+            { name: 'Mizuno' },
+            { name: 'Stussy' },
+            { name: 'Uniqlo U', logo: 'https://cdn.simpleicons.org/uniqlo/000000', logoClass: 'h-7 w-auto' },
+          ].map((brand, idx) => {
             const count = products.filter(
-              (p) => p.brand.toLowerCase() === brandName.toLowerCase()
+              (p) => p.brand.toLowerCase() === brand.name.toLowerCase()
             ).length;
             return (
-              <Reveal key={brandName} delay={(idx % 5) * 35}>
+              <Reveal key={brand.name} delay={(idx % 5) * 35}>
                 <Link
-                  to={`/shop?brand=${encodeURIComponent(brandName)}`}
-                  className="group flex h-20 flex-col items-center justify-center border border-[#e5e5e5] bg-[#f5f5f5] px-4 text-center transition-colors duration-200 hover:border-black hover:bg-black hover:text-white sm:h-24"
+                  to={`/shop?brand=${encodeURIComponent(brand.name)}`}
+                  aria-label={`Shop ${brand.name}`}
+                  className="group flex h-24 flex-col items-center justify-center border border-[#e5e5e5] bg-[#f5f5f5] px-4 text-center transition-colors duration-200 hover:border-black hover:bg-black hover:text-white sm:h-28"
                 >
-                  <span className="font-sans text-[15px] font-bold uppercase tracking-[0.04em] text-black transition-colors group-hover:text-white sm:text-[16px]">
-                    {brandName}
-                  </span>
-                  <span className="tabular-nums mt-1 font-sans text-[11px] font-medium text-[#262626] transition-colors group-hover:text-white/80">
+                  {brand.logo ? (
+                    <img
+                      src={brand.logo}
+                      alt={brand.name}
+                      loading="lazy"
+                      className={`${brand.logoClass ?? 'h-7 w-auto'} object-contain transition duration-200 group-hover:invert`}
+                    />
+                  ) : (
+                    <span
+                      className={
+                        brand.name === 'Supreme'
+                          ? 'bg-black px-2 py-0.5 font-sans text-[14px] font-bold italic tracking-[-0.02em] text-white transition-colors group-hover:bg-white group-hover:text-black'
+                          : 'font-sans text-[15px] font-bold uppercase tracking-[0.05em] text-black transition-colors group-hover:text-white sm:text-[16px]'
+                      }
+                    >
+                      {brand.name}
+                    </span>
+                  )}
+                  <span className="tabular-nums mt-2 font-sans text-[11px] font-medium text-[#262626] transition-colors group-hover:text-white/80">
                     {count} {count === 1 ? 'piece' : 'pieces'}
                   </span>
                 </Link>
