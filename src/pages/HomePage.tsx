@@ -96,7 +96,7 @@ export function HomePage() {
                       src={brand.logo}
                       alt={brand.name}
                       loading="lazy"
-                      className={`${brand.logoClass ?? 'h-7 w-auto'} max-w-[120px] object-contain brightness-0 transition duration-200 group-hover:invert`}
+                      className={`${brand.logoClass ?? 'h-7 w-auto'} max-w-[120px] object-contain grayscale contrast-[1.35] transition duration-200 group-hover:invert`}
                     />
                   ) : (
                     <span className="font-sans text-[16px] font-bold uppercase tracking-[0.04em] text-black transition-colors group-hover:text-white sm:text-[17px]">
