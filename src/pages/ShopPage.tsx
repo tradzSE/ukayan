@@ -31,7 +31,7 @@ export function ShopPage() {
   const [query, setQuery] = useState(searchParams.get('q') ?? '');
   const [category, setCategory] = useState<string>('all');
   const [clothingType, setClothingType] = useState<ClothingType | 'all'>('all');
-  const [brand, setBrand] = useState<string>('all');
+  const [brand, setBrand] = useState<string>(searchParams.get('brand') ?? 'all');
   const [size, setSize] = useState<Size | 'all'>('all');
   const [priceRange, setPriceRange] = useState<string>('all');
   const [condition, setCondition] = useState<Condition | 'all'>('all');

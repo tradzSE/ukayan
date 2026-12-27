@@ -5,7 +5,6 @@ import { ProductCard } from '../components/ProductCard';
 import { QuickViewModal } from '../components/QuickViewModal';
 import { Reveal } from '../components/Reveal';
 import { useStore } from '../context/StoreContext';
-import { COLLECTIONS } from '../data/seedData';
 import type { Product } from '../types';
 
 export function HomePage() {
@@ -57,41 +56,48 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Categories: Minimalist Retail Tile Grid */}
-      <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-18 lg:px-10">
+      {/* Shop by Brand: Minimalist Brand Cards */}
+      <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-16 lg:px-10">
         <div className="mb-6 flex items-center justify-between">
           <h2 className="font-sans text-xl font-semibold tracking-[-0.02em] text-black sm:text-2xl">
-            Shop by Category
+            Shop by Brand
           </h2>
           <Link
-            to="/collections"
+            to="/shop"
             className="font-sans text-[12px] font-medium text-black underline underline-offset-4 hover:opacity-70"
           >
             View all
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {COLLECTIONS.map((col, idx) => {
-            const count = products.filter((p) => p.collection === col.slug).length;
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-5">
+          {[
+            'Nike',
+            'Jordan',
+            'Carhartt',
+            'Dickies',
+            'BAPE',
+            'Supreme',
+            'Champion',
+            'Mizuno',
+            'Stussy',
+            'Uniqlo U',
+          ].map((brandName, idx) => {
+            const count = products.filter(
+              (p) => p.brand.toLowerCase() === brandName.toLowerCase()
+            ).length;
             return (
-              <Reveal key={col.slug} delay={idx * 45}>
+              <Reveal key={brandName} delay={(idx % 5) * 35}>
                 <Link
-                  to={`/collections/${col.slug}`}
-                  className="group flex h-full min-h-[104px] flex-col justify-between border border-[#e5e5e5] bg-[#f5f5f5] p-4 transition-colors duration-200 hover:border-black hover:bg-black hover:text-white sm:min-h-[116px] sm:p-5"
+                  to={`/shop?brand=${encodeURIComponent(brandName)}`}
+                  className="group flex h-20 flex-col items-center justify-center border border-[#e5e5e5] bg-[#f5f5f5] px-4 text-center transition-colors duration-200 hover:border-black hover:bg-black hover:text-white sm:h-24"
                 >
-                  <span className="tabular-nums font-sans text-[11px] font-medium text-[#333333] transition-colors group-hover:text-white/80">
-                    {count} {count === 1 ? 'item' : 'items'}
+                  <span className="font-sans text-[15px] font-bold uppercase tracking-[0.04em] text-black transition-colors group-hover:text-white sm:text-[16px]">
+                    {brandName}
                   </span>
-                  <div className="mt-4 flex items-center justify-between gap-2">
-                    <span className="font-sans text-[14px] font-semibold tracking-[-0.01em] text-black transition-colors group-hover:text-white sm:text-[15px]">
-                      {col.name}
-                    </span>
-                    <ArrowRight
-                      className="h-3.5 w-3.5 shrink-0 text-black transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-white"
-                      strokeWidth={1.8}
-                    />
-                  </div>
+                  <span className="tabular-nums mt-1 font-sans text-[11px] font-medium text-[#262626] transition-colors group-hover:text-white/80">
+                    {count} {count === 1 ? 'piece' : 'pieces'}
+                  </span>
                 </Link>
               </Reveal>
             );
