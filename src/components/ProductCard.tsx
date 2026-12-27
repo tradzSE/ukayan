@@ -17,7 +17,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
 
   return (
     <article className="product-card group relative flex flex-col">
-      <div className="product-card-media relative aspect-[3/4] w-full overflow-hidden bg-[#f5f5f5]">
+      <div className="product-card-media relative aspect-[4/5] w-full overflow-hidden bg-[#f5f5f5]">
         <Link
           to={`/product/${product.slug}`}
           className="block h-full w-full"
@@ -100,46 +100,20 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
         </div>
       </div>
 
-      {/* Product metadata */}
-      <div className="flex flex-1 flex-col pt-3.5">
-        <div className="flex items-start justify-between gap-2">
-          <Link
-            to={`/product/${product.slug}`}
-            className="font-sans text-[13px] font-medium leading-snug text-black transition-opacity hover:opacity-70"
-          >
-            {product.name}
-          </Link>
-          <div className="shrink-0 text-right tabular-nums">
-            <span className="font-sans text-[13px] font-medium text-black">
-              {formatPHP(product.price)}
-            </span>
-            {product.originalPrice && product.originalPrice > product.price && (
-              <span className="ml-1.5 text-[11px] text-[#404040] line-through">
-                {formatPHP(product.originalPrice)}
-              </span>
-            )}
-          </div>
-        </div>
-
-        <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-[#262626]">
-          <span>Size {product.size}</span>
-          <span aria-hidden="true" className="text-[#a3a3a3]">
-            ·
-          </span>
-          <span>{product.condition}</span>
-        </div>
-
-        <div className="mt-1 flex items-center justify-between text-[11px] text-[#333333]">
-          <span className="font-medium text-black">{product.brand}</span>
-          <span
-            className={cn(
-              'uppercase tracking-[0.06em]',
-              isSoldOut ? 'text-black line-through' : 'text-[#262626]'
-            )}
-          >
-            {product.availability}
-          </span>
-        </div>
+      {/* Simplified product metadata: Brand, Name, Price */}
+      <div className="flex flex-col pt-3">
+        <span className="font-sans text-[11px] font-medium uppercase tracking-[0.06em] text-[#262626]">
+          {product.brand}
+        </span>
+        <Link
+          to={`/product/${product.slug}`}
+          className="mt-0.5 truncate font-sans text-[13px] font-medium leading-snug text-black transition-opacity hover:opacity-70"
+        >
+          {product.name}
+        </Link>
+        <span className="mt-1 tabular-nums font-sans text-[13px] font-medium text-black">
+          {formatPHP(product.price)}
+        </span>
       </div>
     </article>
   );

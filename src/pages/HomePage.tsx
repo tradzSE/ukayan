@@ -14,9 +14,9 @@ export function HomePage() {
   const newArrivals = [...products]
     .filter((p) => p.isNewArrival)
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-    .slice(0, 8);
+    .slice(0, 10);
 
-  const featuredProducts = products.filter((p) => p.isFeatured).slice(0, 4);
+  const featuredProducts = products.filter((p) => p.isFeatured).slice(0, 5);
 
   return (
     <div className="bg-white">
@@ -137,9 +137,9 @@ export function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-3.5 gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-5">
             {newArrivals.map((product, idx) => (
-              <Reveal key={product.id} delay={(idx % 4) * 65}>
+              <Reveal key={product.id} delay={(idx % 5) * 55}>
                 <ProductCard
                   product={product}
                   onQuickView={setQuickViewProduct}
@@ -210,9 +210,9 @@ export function HomePage() {
               No featured pieces selected yet. Check back soon for the next drop.
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-x-3.5 gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-5">
               {featuredProducts.map((product, idx) => (
-                <Reveal key={product.id} delay={(idx % 4) * 65}>
+                <Reveal key={product.id} delay={(idx % 5) * 55}>
                   <ProductCard
                     product={product}
                     onQuickView={setQuickViewProduct}
