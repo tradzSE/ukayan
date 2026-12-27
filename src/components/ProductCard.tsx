@@ -1,4 +1,4 @@
-import { Heart, Eye } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import type { Product } from '../types';
@@ -9,7 +9,7 @@ interface ProductCardProps {
   onQuickView?: (product: Product) => void;
 }
 
-export function ProductCard({ product, onQuickView }: ProductCardProps) {
+export function ProductCard({ product }: ProductCardProps) {
   const { toggleWishlist, isWishlisted } = useStore();
   const saved = isWishlisted(product.id);
   const hasAlt = product.images.length > 1;
@@ -78,26 +78,6 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
             fill={saved ? 'currentColor' : 'none'}
           />
         </button>
-
-        {/* Subtle desktop hover affordance */}
-        <div className="quick-action-bar pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-2 items-center gap-px bg-black/90 opacity-0 transition-all duration-300 ease-out md:flex">
-          <Link
-            to={`/product/${product.slug}`}
-            className="pointer-events-auto flex-1 py-2.5 text-center font-sans text-[11px] font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-white hover:text-black"
-          >
-            View Piece
-          </Link>
-          {onQuickView && (
-            <button
-              type="button"
-              onClick={() => onQuickView(product)}
-              className="pointer-events-auto flex items-center justify-center border-l border-white/20 px-3.5 py-2.5 text-white transition-colors hover:bg-white hover:text-black"
-              aria-label={`Quick view ${product.name}`}
-            >
-              <Eye className="h-3.5 w-3.5" strokeWidth={1.6} />
-            </button>
-          )}
-        </div>
       </div>
 
       {/* Simplified product metadata: Brand, Name, Price */}
