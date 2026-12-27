@@ -3,7 +3,7 @@ import type { Collection, Product, SiteConfig } from '../types';
 export const INITIAL_SITE_CONFIG: SiteConfig = {
   announcementText: '',
   announcementEnabled: false,
-  messengerHandle: 'tradzskrt',
+  messengerHandle: 'https://www.facebook.com/profile.php?id=61593796634069',
   heroImage:
     'https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1600&q=85',
   heroTitle: 'THRIFTVILLE',

@@ -27,13 +27,17 @@ export function cn(...classes: Array<string | false | null | undefined>): string
 }
 
 export function buildMessengerUrl(handle: string, _message?: string): string {
-  const cleanHandle = handle
-    .trim()
-    .replace(/^https?:\/\/(www\.)?(m\.me|facebook\.com)\//i, '')
+  const trimmed = handle.trim();
+  if (!trimmed) {
+    return 'https://www.facebook.com/profile.php?id=61593796634069';
+  }
+  if (/^https?:\/\//i.test(trimmed)) {
+    return trimmed;
+  }
+  const cleanHandle = trimmed
+    .replace(/^(www\.)?(m\.me|facebook\.com)\//i, '')
     .replace(/\/+$/, '');
-  return cleanHandle
-    ? `https://www.facebook.com/${cleanHandle}`
-    : 'https://www.facebook.com/tradzskrt';
+  return `https://www.facebook.com/${cleanHandle}`;
 }
 
 export async function copyOrderAndNotify(

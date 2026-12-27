@@ -341,7 +341,7 @@ export function Layout({ children }: { children: ReactNode }) {
                   </svg>
                 </a>
                 <a
-                  href="https://facebook.com"
+                  href="https://www.facebook.com/profile.php?id=61593796634069"
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Facebook"

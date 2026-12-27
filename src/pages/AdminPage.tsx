@@ -528,7 +528,9 @@ export function AdminPage() {
             <p className="mt-1 text-[13px] text-[#262626]">
               Every “Order on Facebook” button will open{' '}
               <code className="bg-[#f5f5f5] px-1.5 py-0.5 text-[12px] text-black">
-                https://www.facebook.com/{configDraft.messengerHandle || 'tradzskrt'}
+                {configDraft.messengerHandle?.startsWith('http')
+                  ? configDraft.messengerHandle
+                  : `https://www.facebook.com/${configDraft.messengerHandle || 'profile.php?id=61593796634069'}`}
               </code>{' '}
               and copy the order details so customers can click Message and paste.
             </p>

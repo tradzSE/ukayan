@@ -10,12 +10,12 @@ import { INITIAL_PRODUCTS, INITIAL_SITE_CONFIG } from '../data/seedData';
 import type { CartItem, Product, SiteConfig } from '../types';
 
 const STORAGE_KEYS = {
-  products: 'tv_products_v7',
-  siteConfig: 'tv_site_config_v7',
-  cart: 'tv_cart_v7',
-  wishlist: 'tv_wishlist_v7',
+  products: 'tv_products_v8',
+  siteConfig: 'tv_site_config_v8',
+  cart: 'tv_cart_v8',
+  wishlist: 'tv_wishlist_v8',
   recentlyViewed: 'tv_recently_viewed_v1',
-  adminAuth: 'tv_admin_auth_v7',
+  adminAuth: 'tv_admin_auth_v8',
 };
 
 // Demo Admin credentials (changeable in production with real backend auth)
