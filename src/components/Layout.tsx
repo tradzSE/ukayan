@@ -87,7 +87,7 @@ export function Layout({ children }: { children: ReactNode }) {
             </button>
             <Link
               to="/"
-              className="font-logo text-[19px] font-extrabold uppercase leading-none tracking-[-0.02em] text-black sm:text-[21px]"
+              className="font-logo text-[28px] font-normal uppercase leading-none tracking-[0.06em] text-black sm:text-[30px]"
             >
               THRIFTVILLE
             </Link>
@@ -242,7 +242,7 @@ export function Layout({ children }: { children: ReactNode }) {
           />
           <aside className="animate-drawer-left relative flex h-full w-72 max-w-[85vw] flex-col bg-white p-6">
             <div className="flex items-center justify-between border-b border-[#e5e5e5] pb-4">
-              <span className="font-logo text-[18px] font-extrabold uppercase leading-none tracking-[-0.02em] text-black">
+              <span className="font-logo text-[26px] font-normal uppercase leading-none tracking-[0.06em] text-black">
                 THRIFTVILLE
               </span>
               <button
@@ -292,7 +292,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <div className="md:col-span-4">
               <Link
                 to="/"
-                className="font-logo text-[20px] font-extrabold uppercase leading-none tracking-[-0.02em] text-black"
+                className="font-logo text-[30px] font-normal uppercase leading-none tracking-[0.06em] text-black"
               >
                 THRIFTVILLE
               </Link>
