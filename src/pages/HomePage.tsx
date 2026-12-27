@@ -16,8 +16,6 @@ export function HomePage() {
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     .slice(0, 10);
 
-  const featuredProducts = products.filter((p) => p.isFeatured).slice(0, 5);
-
   return (
     <div className="bg-white">
       {/* Hero Section: Full-bleed editorial with athletic motion */}
@@ -181,46 +179,6 @@ export function HomePage() {
               </Link>
             </div>
           </Reveal>
-        </div>
-      </section>
-
-      {/* Featured Products (Admin Curated) */}
-      <section className="bg-white">
-        <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
-          <div className="mb-10 flex items-end justify-between border-b border-black pb-4">
-            <div>
-              <h2 className="font-sans text-2xl font-semibold tracking-[-0.02em] text-black sm:text-3xl">
-                Featured Selection
-              </h2>
-              <p className="mt-1.5 font-sans text-[13px] text-[#262626]">
-                Handpicked archive pieces currently in stock.
-              </p>
-            </div>
-            <Link
-              to="/shop?sort=featured"
-              className="inline-flex items-center gap-1.5 font-sans text-[12px] font-medium uppercase tracking-[0.12em] text-black transition-colors hover:text-[#262626]"
-            >
-              Shop Featured
-              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
-            </Link>
-          </div>
-
-          {featuredProducts.length === 0 ? (
-            <div className="border border-[#e5e5e5] py-16 text-center text-sm text-[#262626]">
-              No featured pieces selected yet. Check back soon for the next drop.
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 gap-x-3.5 gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-5">
-              {featuredProducts.map((product, idx) => (
-                <Reveal key={product.id} delay={(idx % 5) * 55}>
-                  <ProductCard
-                    product={product}
-                    onQuickView={setQuickViewProduct}
-                  />
-                </Reveal>
-              ))}
-            </div>
-          )}
         </div>
       </section>
 
