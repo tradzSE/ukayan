@@ -57,44 +57,38 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Categories: Clean Text-Only Condensed Typography */}
-      <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
-        <div className="mb-8 flex items-end justify-between border-b border-black pb-4">
-          <h2 className="font-sans text-2xl font-semibold tracking-[-0.02em] text-black sm:text-3xl">
-            Categories
+      {/* Categories: Minimalist Retail Tile Grid */}
+      <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-18 lg:px-10">
+        <div className="mb-6 flex items-center justify-between">
+          <h2 className="font-sans text-xl font-semibold tracking-[-0.02em] text-black sm:text-2xl">
+            Shop by Category
           </h2>
           <Link
             to="/collections"
-            className="inline-flex items-center gap-1.5 font-sans text-[12px] font-medium uppercase tracking-[0.12em] text-black transition-colors hover:text-[#595959]"
+            className="font-sans text-[12px] font-medium text-black underline underline-offset-4 hover:opacity-70"
           >
-            All Collections
-            <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
+            View all
           </Link>
         </div>
 
-        <div className="divide-y divide-[#e5e5e5] border-b border-[#e5e5e5]">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {COLLECTIONS.map((col, idx) => {
             const count = products.filter((p) => p.collection === col.slug).length;
             return (
-              <Reveal key={col.slug} delay={idx * 55}>
+              <Reveal key={col.slug} delay={idx * 45}>
                 <Link
                   to={`/collections/${col.slug}`}
-                  className="group flex flex-col gap-2 py-6 transition-colors duration-200 hover:bg-[#f5f5f5] sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:py-7"
+                  className="group flex h-full min-h-[104px] flex-col justify-between border border-[#e5e5e5] bg-[#f5f5f5] p-4 transition-colors duration-200 hover:border-black hover:bg-black hover:text-white sm:min-h-[116px] sm:p-5"
                 >
-                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-6">
-                    <h3 className="font-sans text-2xl font-semibold leading-tight tracking-[-0.02em] text-black transition-transform duration-300 group-hover:translate-x-1.5 sm:text-3xl">
+                  <span className="tabular-nums font-sans text-[11px] font-medium text-[#333333] transition-colors group-hover:text-white/80">
+                    {count} {count === 1 ? 'item' : 'items'}
+                  </span>
+                  <div className="mt-4 flex items-center justify-between gap-2">
+                    <span className="font-sans text-[14px] font-semibold tracking-[-0.01em] text-black transition-colors group-hover:text-white sm:text-[15px]">
                       {col.name}
-                    </h3>
-                    <p className="font-sans text-[13px] text-[#595959] sm:text-[14px]">
-                      {col.shortDescription}
-                    </p>
-                  </div>
-                  <div className="flex items-center justify-between gap-5 sm:justify-end">
-                    <span className="tabular-nums font-sans text-[12px] font-medium uppercase tracking-[0.08em] text-[#595959]">
-                      {count} {count === 1 ? 'Piece' : 'Pieces'}
                     </span>
                     <ArrowRight
-                      className="h-5 w-5 text-black transition-transform duration-300 group-hover:translate-x-1.5"
+                      className="h-3.5 w-3.5 shrink-0 text-black transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-white"
                       strokeWidth={1.8}
                     />
                   </div>
@@ -114,7 +108,7 @@ export function HomePage() {
             </h2>
             <Link
               to="/shop?sort=newest"
-              className="inline-flex items-center gap-1.5 font-sans text-[12px] font-medium uppercase tracking-[0.12em] text-black transition-colors hover:text-[#595959]"
+              className="inline-flex items-center gap-1.5 font-sans text-[12px] font-medium uppercase tracking-[0.12em] text-black transition-colors hover:text-[#262626]"
             >
               View All
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -149,7 +143,7 @@ export function HomePage() {
             <h2 className="font-sans text-2xl font-semibold leading-tight tracking-[-0.02em] text-black sm:text-4xl">
               {siteConfig.editorialQuote}
             </h2>
-            <p className="mt-5 max-w-md font-sans text-[14px] font-normal leading-relaxed text-[#595959]">
+            <p className="mt-5 max-w-md font-sans text-[14px] font-normal leading-relaxed text-[#262626]">
               {siteConfig.editorialBody}
             </p>
             <div className="mt-8">
@@ -176,13 +170,13 @@ export function HomePage() {
               <h2 className="font-sans text-2xl font-semibold tracking-[-0.02em] text-black sm:text-3xl">
                 Featured Selection
               </h2>
-              <p className="mt-1.5 font-sans text-[13px] text-[#595959]">
+              <p className="mt-1.5 font-sans text-[13px] text-[#262626]">
                 Handpicked archive pieces currently in stock.
               </p>
             </div>
             <Link
               to="/shop?sort=featured"
-              className="inline-flex items-center gap-1.5 font-sans text-[12px] font-medium uppercase tracking-[0.12em] text-black transition-colors hover:text-[#595959]"
+              className="inline-flex items-center gap-1.5 font-sans text-[12px] font-medium uppercase tracking-[0.12em] text-black transition-colors hover:text-[#262626]"
             >
               Shop Featured
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -190,7 +184,7 @@ export function HomePage() {
           </div>
 
           {featuredProducts.length === 0 ? (
-            <div className="border border-[#e5e5e5] py-16 text-center text-sm text-[#595959]">
+            <div className="border border-[#e5e5e5] py-16 text-center text-sm text-[#262626]">
               No featured pieces selected yet. Check back soon for the next drop.
             </div>
           ) : (

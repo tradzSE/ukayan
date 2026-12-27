@@ -10,13 +10,13 @@
   --color-paper: #ffffff;
   --color-surface: #f5f5f5;
   --color-line: #e5e5e5;
-  --color-muted: #595959;
-  --color-subtle: #777777;
+  --color-muted: #262626;
+  --color-subtle: #404040;
 
   /* shadcn semantic tokens (mapped to ThriftVille strict B&W palette) */
   --color-background: #ffffff;
   --color-foreground: #000000;
-  --color-muted-foreground: #595959;
+  --color-muted-foreground: #262626;
   --color-border: #e5e5e5;
   --color-card: #ffffff;
   --color-card-foreground: #000000;

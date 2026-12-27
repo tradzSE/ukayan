@@ -70,7 +70,7 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
                 className="h-full w-full object-contain object-center p-6"
               />
             ) : (
-              <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-[#777777]">
+              <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-[#333333]">
                 <ImageOff className="h-8 w-8" strokeWidth={1.3} />
                 <span className="text-[11px] font-medium uppercase tracking-[0.1em]">
                   No image
@@ -100,7 +100,7 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
                       className="h-full w-full object-contain p-0.5"
                     />
                   ) : (
-                    <ImageOff className="h-3.5 w-3.5 text-[#777777]" strokeWidth={1.4} />
+                    <ImageOff className="h-3.5 w-3.5 text-[#333333]" strokeWidth={1.4} />
                   )}
                 </button>
               );
@@ -111,7 +111,7 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
         {/* Info side */}
         <div className="flex flex-col justify-between p-6 md:p-8">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.12em] text-[#595959]">
+            <p className="text-[11px] uppercase tracking-[0.12em] text-[#262626]">
               {product.brand} · {product.sku}
             </p>
             <h2 className="mt-2 font-sans text-2xl font-medium tracking-tight text-black">
@@ -123,7 +123,7 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
                 {formatPHP(product.price)}
               </span>
               {product.originalPrice && product.originalPrice > product.price && (
-                <span className="text-sm text-[#777777] line-through">
+                <span className="text-sm text-[#333333] line-through">
                   {formatPHP(product.originalPrice)}
                 </span>
               )}
@@ -131,27 +131,27 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
 
             <div className="mt-5 grid grid-cols-2 gap-3 border-y border-[#e5e5e5] py-4 text-[12px]">
               <div>
-                <span className="block text-[#777777]">Size</span>
+                <span className="block text-[#333333]">Size</span>
                 <span className="mt-0.5 block font-medium text-black">
                   {product.size}
                 </span>
               </div>
               <div>
-                <span className="block text-[#777777]">Condition</span>
+                <span className="block text-[#333333]">Condition</span>
                 <span className="mt-0.5 block font-medium text-black">
                   {product.condition}
                 </span>
               </div>
             </div>
 
-            <p className="mt-4 text-[13px] leading-relaxed text-[#595959]">
+            <p className="mt-4 text-[13px] leading-relaxed text-[#262626]">
               {product.description}
             </p>
           </div>
 
           <div className="mt-6 flex flex-col gap-2.5">
             {isSoldOut ? (
-              <div className="w-full bg-[#e5e5e5] py-3 text-center text-[12px] font-medium uppercase tracking-[0.12em] text-[#595959]">
+              <div className="w-full bg-[#e5e5e5] py-3 text-center text-[12px] font-medium uppercase tracking-[0.12em] text-[#262626]">
                 Sold Out
               </div>
             ) : (
@@ -185,7 +185,7 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
                 className={cn(
                   'flex-1 border py-2.5 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors',
                   isSoldOut
-                    ? 'cursor-not-allowed border-[#e5e5e5] text-[#777777]'
+                    ? 'cursor-not-allowed border-[#e5e5e5] text-[#333333]'
                     : 'border-[#e5e5e5] text-black hover:border-black'
                 )}
               >

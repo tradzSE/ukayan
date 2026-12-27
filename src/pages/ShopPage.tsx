@@ -270,7 +270,7 @@ export function ShopPage() {
           {PRICE_RANGES.map((r) => (
             <label
               key={r.id}
-              className="flex cursor-pointer items-center gap-2.5 text-[#595959] hover:text-black"
+              className="flex cursor-pointer items-center gap-2.5 text-[#262626] hover:text-black"
             >
               <input
                 type="radio"
@@ -346,7 +346,7 @@ export function ShopPage() {
         <h1 className="font-display text-3xl font-bold tracking-tight text-black sm:text-4xl">
           Shop All Pieces
         </h1>
-        <p className="mt-2 max-w-xl text-[14px] text-[#595959]">
+        <p className="mt-2 max-w-xl text-[14px] text-[#262626]">
           One-of-one curated secondhand clothing. Every item is inspected, steamed,
           and measured flat before listing.
         </p>
@@ -357,7 +357,7 @@ export function ShopPage() {
         <div className="flex flex-1 items-center gap-3">
           <div className="relative flex-1 max-w-md">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777777]"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#333333]"
               strokeWidth={1.6}
             />
             <input
@@ -365,7 +365,7 @@ export function ShopPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by piece, brand, or SKU..."
-              className="w-full border border-[#e5e5e5] bg-white py-2.5 pl-9 pr-3 text-[13px] text-black placeholder:text-[#777777] focus:border-black focus:outline-none"
+              className="w-full border border-[#e5e5e5] bg-white py-2.5 pl-9 pr-3 text-[13px] text-black placeholder:text-[#333333] focus:border-black focus:outline-none"
             />
           </div>
           <button
@@ -380,7 +380,7 @@ export function ShopPage() {
         </div>
 
         <div className="flex items-center justify-between gap-4 md:justify-end">
-          <span className="tabular-nums text-[12px] text-[#595959]">
+          <span className="tabular-nums text-[12px] text-[#262626]">
             {filteredProducts.length}{' '}
             {filteredProducts.length === 1 ? 'piece' : 'pieces'}
           </span>
@@ -415,7 +415,7 @@ export function ShopPage() {
           <button
             type="button"
             onClick={clearAllFilters}
-            className="ml-2 text-[11px] font-medium uppercase tracking-[0.1em] text-[#595959] underline hover:text-black"
+            className="ml-2 text-[11px] font-medium uppercase tracking-[0.1em] text-[#262626] underline hover:text-black"
           >
             Clear all
           </button>
@@ -434,7 +434,7 @@ export function ShopPage() {
               <h2 className="font-display text-xl font-semibold text-black">
                 No matching pieces found
               </h2>
-              <p className="mt-2 text-[13px] text-[#595959]">
+              <p className="mt-2 text-[13px] text-[#262626]">
                 Try removing one or more filters or broadening your search term.
               </p>
               <button

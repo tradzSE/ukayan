@@ -60,7 +60,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     cn(
       'nav-link-underline font-sans text-[12px] font-medium uppercase tracking-[0.1em] transition-colors duration-200',
-      isActive ? 'is-active text-black' : 'text-[#595959] hover:text-black'
+      isActive ? 'is-active text-black' : 'text-[#262626] hover:text-black'
     );
 
   return (
@@ -114,14 +114,14 @@ export function Layout({ children }: { children: ReactNode }) {
             <button
               type="button"
               onClick={() => setSearchOpen(!searchOpen)}
-              className="flex h-9 w-9 items-center justify-center text-black transition-colors hover:text-[#595959]"
+              className="flex h-9 w-9 items-center justify-center text-black transition-colors hover:text-[#262626]"
               aria-label="Search catalog"
             >
               <Search className="h-[18px] w-[18px]" strokeWidth={1.6} />
             </button>
             <Link
               to="/wishlist"
-              className="relative flex h-9 w-9 items-center justify-center text-black transition-colors hover:text-[#595959]"
+              className="relative flex h-9 w-9 items-center justify-center text-black transition-colors hover:text-[#262626]"
               aria-label="Wishlist"
             >
               <Heart className="h-[18px] w-[18px]" strokeWidth={1.6} />
@@ -133,7 +133,7 @@ export function Layout({ children }: { children: ReactNode }) {
             </Link>
             <Link
               to="/cart"
-              className="relative flex h-9 w-9 items-center justify-center text-black transition-colors hover:text-[#595959]"
+              className="relative flex h-9 w-9 items-center justify-center text-black transition-colors hover:text-[#262626]"
               aria-label={`Shopping bag with ${cartCount} items`}
             >
               <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.6} />
@@ -154,20 +154,20 @@ export function Layout({ children }: { children: ReactNode }) {
                 onSubmit={handleSearchSubmit}
                 className="flex items-center gap-3 border-b border-black pb-3"
               >
-                <Search className="h-4 w-4 shrink-0 text-[#595959]" strokeWidth={1.6} />
+                <Search className="h-4 w-4 shrink-0 text-[#262626]" strokeWidth={1.6} />
                 <input
                   type="text"
                   autoFocus
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search jackets, hoodies, vintage tees, brands..."
-                  className="w-full bg-transparent text-sm text-black placeholder:text-[#777777] focus:outline-none"
+                  className="w-full bg-transparent text-sm text-black placeholder:text-[#333333] focus:outline-none"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
-                    className="text-[11px] uppercase tracking-[0.1em] text-[#595959] hover:text-black"
+                    className="text-[11px] uppercase tracking-[0.1em] text-[#262626] hover:text-black"
                   >
                     Clear
                   </button>
@@ -176,14 +176,14 @@ export function Layout({ children }: { children: ReactNode }) {
                   type="button"
                   onClick={() => setSearchOpen(false)}
                   aria-label="Close search"
-                  className="text-black hover:text-[#595959]"
+                  className="text-black hover:text-[#262626]"
                 >
                   <X className="h-4 w-4" strokeWidth={1.6} />
                 </button>
               </form>
 
               <div className="mt-5">
-                <div className="mb-3 flex items-center justify-between text-[11px] uppercase tracking-[0.1em] text-[#595959]">
+                <div className="mb-3 flex items-center justify-between text-[11px] uppercase tracking-[0.1em] text-[#262626]">
                   <span>
                     {searchQuery ? 'Matching Pieces' : 'Suggested Pieces'}
                   </span>
@@ -198,7 +198,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 </div>
 
                 {searchResults.length === 0 ? (
-                  <p className="py-6 text-sm text-[#595959]">
+                  <p className="py-6 text-sm text-[#262626]">
                     No pieces found for "{searchQuery}". Try searching by brand or clothing type.
                   </p>
                 ) : (
@@ -220,7 +220,7 @@ export function Layout({ children }: { children: ReactNode }) {
                         <p className="mt-2 truncate font-sans text-[12px] font-medium text-black">
                           {p.name}
                         </p>
-                        <p className="tabular-nums font-sans text-[12px] font-semibold text-[#595959]">
+                        <p className="tabular-nums font-sans text-[12px] font-semibold text-[#262626]">
                           {formatPHP(p.price)}
                         </p>
                       </Link>
@@ -268,13 +268,13 @@ export function Layout({ children }: { children: ReactNode }) {
                   key={item.to}
                   to={item.to}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="font-sans text-[14px] font-medium uppercase tracking-[0.08em] text-black hover:text-[#595959]"
+                  className="font-sans text-[14px] font-medium uppercase tracking-[0.08em] text-black hover:text-[#262626]"
                 >
                   {item.label}
                 </Link>
               ))}
             </nav>
-            <div className="mt-auto border-t border-[#e5e5e5] pt-4 text-[12px] text-[#595959]">
+            <div className="mt-auto border-t border-[#e5e5e5] pt-4 text-[12px] text-[#262626]">
               Curated secondhand. One piece at a time.
             </div>
           </aside>
@@ -296,12 +296,12 @@ export function Layout({ children }: { children: ReactNode }) {
               >
                 THRIFTVILLE
               </Link>
-              <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-[#595959]">
+              <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-[#262626]">
                 Independent online thrift store specializing in curated secondhand
                 streetwear, sportswear, vintage outerwear, and everyday essentials.
                 Every piece is inspected, cleaned, and measured by hand.
               </p>
-              <div className="mt-5 flex items-center gap-4 text-[#595959]">
+              <div className="mt-5 flex items-center gap-4 text-[#262626]">
                 <a
                   href="https://instagram.com"
                   target="_blank"
@@ -364,7 +364,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-black">
                 Shop
               </h3>
-              <ul className="mt-4 flex flex-col gap-2.5 text-[13px] text-[#595959]">
+              <ul className="mt-4 flex flex-col gap-2.5 text-[13px] text-[#262626]">
                 <li>
                   <Link to="/shop" className="hover:text-black">
                     All Pieces
@@ -403,7 +403,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-black">
                 Store
               </h3>
-              <ul className="mt-4 flex flex-col gap-2.5 text-[13px] text-[#595959]">
+              <ul className="mt-4 flex flex-col gap-2.5 text-[13px] text-[#262626]">
                 <li>
                   <Link to="/about" className="hover:text-black">
                     About ThriftVille
@@ -422,7 +422,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-black">
                 Information
               </h3>
-              <ul className="mt-4 flex flex-col gap-2.5 text-[13px] text-[#595959]">
+              <ul className="mt-4 flex flex-col gap-2.5 text-[13px] text-[#262626]">
                 <li>
                   <Link to="/contact#shipping" className="hover:text-black">
                     Shipping Information
@@ -447,7 +447,7 @@ export function Layout({ children }: { children: ReactNode }) {
             </div>
           </div>
 
-          <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-[#e5e5e5] pt-6 text-[12px] text-[#595959] sm:flex-row sm:items-center">
+          <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-[#e5e5e5] pt-6 text-[12px] text-[#262626] sm:flex-row sm:items-center">
             <p>© {new Date().getFullYear()} ThriftVille. All rights reserved.</p>
             <p className="inline-flex items-center gap-2">
               <svg

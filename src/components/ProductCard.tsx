@@ -105,7 +105,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
         <div className="flex items-start justify-between gap-2">
           <Link
             to={`/product/${product.slug}`}
-            className="font-sans text-[13px] font-medium leading-snug text-black transition-colors hover:text-[#595959]"
+            className="font-sans text-[13px] font-medium leading-snug text-black transition-opacity hover:opacity-70"
           >
             {product.name}
           </Link>
@@ -114,27 +114,27 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
               {formatPHP(product.price)}
             </span>
             {product.originalPrice && product.originalPrice > product.price && (
-              <span className="ml-1.5 text-[11px] text-[#777777] line-through">
+              <span className="ml-1.5 text-[11px] text-[#404040] line-through">
                 {formatPHP(product.originalPrice)}
               </span>
             )}
           </div>
         </div>
 
-        <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[12px] text-[#595959]">
+        <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-[#262626]">
           <span>Size {product.size}</span>
-          <span aria-hidden="true" className="text-[#d4d4d4]">
+          <span aria-hidden="true" className="text-[#a3a3a3]">
             ·
           </span>
           <span>{product.condition}</span>
         </div>
 
-        <div className="mt-1 flex items-center justify-between text-[11px] text-[#777777]">
-          <span>{product.brand}</span>
+        <div className="mt-1 flex items-center justify-between text-[11px] text-[#333333]">
+          <span className="font-medium text-black">{product.brand}</span>
           <span
             className={cn(
               'uppercase tracking-[0.06em]',
-              isSoldOut ? 'text-black line-through' : 'text-[#595959]'
+              isSoldOut ? 'text-black line-through' : 'text-[#262626]'
             )}
           >
             {product.availability}

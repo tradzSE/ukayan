@@ -78,7 +78,7 @@ export function ProductDetailPage() {
         <h1 className="font-display text-3xl font-extrabold uppercase text-black">
           Piece not found
         </h1>
-        <p className="mt-2 text-sm text-[#595959]">
+        <p className="mt-2 text-sm text-[#262626]">
           This item may have been removed from the catalog.
         </p>
         <Link
@@ -161,7 +161,7 @@ export function ProductDetailPage() {
         {/* Compact breadcrumb (desktop & tablet) */}
         <nav
           aria-label="Breadcrumb"
-          className="mb-6 hidden items-center gap-2 text-[12px] text-[#595959] sm:flex"
+          className="mb-6 hidden items-center gap-2 text-[12px] text-[#262626] sm:flex"
         >
           <Link to="/" className="hover:text-black">
             Home
@@ -212,7 +212,7 @@ export function ProductDetailPage() {
                         className="h-full w-full object-contain p-1.5"
                       />
                     ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-center gap-0.5 text-[#777777]">
+                      <div className="flex h-full w-full flex-col items-center justify-center gap-0.5 text-[#333333]">
                         <ImageOff className="h-3.5 w-3.5" strokeWidth={1.4} />
                         <span className="text-[8px] font-medium uppercase tracking-[0.04em]">
                           No image
@@ -263,7 +263,7 @@ export function ProductDetailPage() {
                       className="animate-fade-in h-full w-full object-contain object-center p-8 sm:p-10"
                     />
                   ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center gap-3 text-[#777777]">
+                    <div className="flex h-full w-full flex-col items-center justify-center gap-3 text-[#333333]">
                       <ImageOff className="h-10 w-10" strokeWidth={1.2} />
                       <span className="text-[12px] font-medium uppercase tracking-[0.12em]">
                         No image available
@@ -316,10 +316,10 @@ export function ProductDetailPage() {
             <div>
               {/* Header block */}
               <div>
-                <div className="flex items-center justify-between gap-2 text-[13px] font-medium text-[#595959]">
+                <div className="flex items-center justify-between gap-2 text-[13px] font-medium text-[#262626]">
                   <span>{product.category}</span>
                   <div className="flex items-center gap-3">
-                    <span className="tabular-nums text-[12px] text-[#777777]">
+                    <span className="tabular-nums text-[12px] text-[#333333]">
                       {product.sku}
                     </span>
                     <button
@@ -346,7 +346,7 @@ export function ProductDetailPage() {
                 <h1 className="mt-1 font-sans text-[24px] font-semibold leading-tight tracking-tight text-black sm:text-[28px]">
                   {product.name}
                 </h1>
-                <p className="mt-1 text-[14px] text-[#595959]">
+                <p className="mt-1 text-[14px] text-[#262626]">
                   {product.brand} · Curated Secondhand
                 </p>
 
@@ -356,7 +356,7 @@ export function ProductDetailPage() {
                   </span>
                   {product.originalPrice &&
                     product.originalPrice > product.price && (
-                      <span className="text-[14px] text-[#777777] line-through">
+                      <span className="text-[14px] text-[#333333] line-through">
                         {formatPHP(product.originalPrice)}
                       </span>
                     )}
@@ -368,7 +368,7 @@ export function ProductDetailPage() {
                 <div>
                   <div className="mb-2 flex items-center justify-between text-[14px]">
                     <span className="font-medium text-black">Available Size</span>
-                    <span className="text-[12px] text-[#595959]">
+                    <span className="text-[12px] text-[#262626]">
                       One-of-one piece
                     </span>
                   </div>
@@ -377,7 +377,7 @@ export function ProductDetailPage() {
                       {product.size}
                     </div>
                     <div className="flex h-12 flex-col items-center justify-center rounded-md border border-[#e5e5e5] bg-[#f5f5f5] px-2 text-center">
-                      <span className="text-[10px] uppercase tracking-[0.06em] text-[#777777]">
+                      <span className="text-[10px] uppercase tracking-[0.06em] text-[#333333]">
                         Condition
                       </span>
                       <span className="text-[12px] font-medium text-black">
@@ -391,7 +391,7 @@ export function ProductDetailPage() {
               {/* Nike-style Pill CTAs */}
               <div className="mt-7 flex flex-col gap-3">
                 {isSoldOut ? (
-                  <div className="flex h-14 w-full items-center justify-center rounded-full bg-[#e5e5e5] text-[15px] font-semibold text-[#595959]">
+                  <div className="flex h-14 w-full items-center justify-center rounded-full bg-[#e5e5e5] text-[15px] font-semibold text-[#262626]">
                     Sold Out
                   </div>
                 ) : (
@@ -422,7 +422,7 @@ export function ProductDetailPage() {
                   className={cn(
                     'flex h-14 w-full items-center justify-center rounded-full border font-sans text-[15px] font-semibold',
                     isSoldOut
-                      ? 'cursor-not-allowed border-[#e5e5e5] text-[#777777]'
+                      ? 'cursor-not-allowed border-[#e5e5e5] text-[#333333]'
                       : 'border-[#cccccc] bg-white text-black hover:border-black'
                   )}
                 >
@@ -443,7 +443,7 @@ export function ProductDetailPage() {
                 </button>
               </div>
 
-              <p className="mt-4 text-center text-[12px] leading-relaxed text-[#595959]">
+              <p className="mt-4 text-center text-[12px] leading-relaxed text-[#262626]">
                 Opens our Facebook profile and automatically copies this piece’s
                 details. Tap Message and paste to send your order.
               </p>
@@ -473,7 +473,7 @@ export function ProductDetailPage() {
                   </button>
                   {openAccordions.includes('details') && (
                     <div className="animate-fade-in pb-5">
-                      <ul className="space-y-2 text-[14px] text-[#595959]">
+                      <ul className="space-y-2 text-[14px] text-[#262626]">
                         {product.details.map((d) => (
                           <li key={d} className="flex items-start gap-2.5">
                             <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-black" />
@@ -509,7 +509,7 @@ export function ProductDetailPage() {
                             key={k}
                             className="rounded-md bg-[#f5f5f5] px-4 py-3"
                           >
-                            <dt className="text-[11px] uppercase tracking-[0.08em] text-[#595959]">
+                            <dt className="text-[11px] uppercase tracking-[0.08em] text-[#262626]">
                               {k}
                             </dt>
                             <dd className="mt-0.5 text-[14px] font-semibold text-black">
@@ -539,7 +539,7 @@ export function ProductDetailPage() {
                     />
                   </button>
                   {openAccordions.includes('condition') && (
-                    <div className="animate-fade-in pb-5 text-[14px] leading-relaxed text-[#595959]">
+                    <div className="animate-fade-in pb-5 text-[14px] leading-relaxed text-[#262626]">
                       <p className="font-medium text-black">
                         Grade: {product.condition}
                       </p>
@@ -565,7 +565,7 @@ export function ProductDetailPage() {
                     />
                   </button>
                   {openAccordions.includes('shipping') && (
-                    <div className="animate-fade-in space-y-3 pb-5 text-[14px] text-[#595959]">
+                    <div className="animate-fade-in space-y-3 pb-5 text-[14px] text-[#262626]">
                       <div className="flex items-start gap-2.5">
                         <Truck
                           className="mt-0.5 h-4 w-4 shrink-0 text-black"
@@ -631,7 +631,7 @@ export function ProductDetailPage() {
               </h2>
               <Link
                 to="/shop"
-                className="text-[12px] font-medium uppercase tracking-[0.12em] text-[#595959] hover:text-black hover:underline"
+                className="text-[12px] font-medium uppercase tracking-[0.12em] text-[#262626] hover:text-black hover:underline"
               >
                 Browse More
               </Link>
@@ -654,12 +654,12 @@ export function ProductDetailPage() {
             <p className="tabular-nums font-sans text-[15px] font-semibold leading-tight text-black">
               {formatPHP(product.price)}
             </p>
-            <p className="truncate font-sans text-[11px] text-[#595959]">
+            <p className="truncate font-sans text-[11px] text-[#262626]">
               Size {product.size} · {product.condition}
             </p>
           </div>
           {isSoldOut ? (
-            <span className="shrink-0 rounded-full bg-[#e5e5e5] px-5 py-2.5 font-sans text-[13px] font-semibold text-[#595959]">
+            <span className="shrink-0 rounded-full bg-[#e5e5e5] px-5 py-2.5 font-sans text-[13px] font-semibold text-[#262626]">
               Sold Out
             </span>
           ) : (

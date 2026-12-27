@@ -240,7 +240,7 @@ export function AdminPage() {
           <h1 className="mt-6 font-display text-2xl font-bold tracking-tight text-black">
             Admin Sign In
           </h1>
-          <p className="mt-2 text-[13px] text-[#595959]">
+          <p className="mt-2 text-[13px] text-[#262626]">
             ThriftVille uses a single owner account to manage inventory, hero
             content, and Facebook Messenger order links.
           </p>
@@ -253,7 +253,7 @@ export function AdminPage() {
 
           <form onSubmit={handleLogin} className="mt-6 space-y-4">
             <div>
-              <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#595959]">
+              <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#262626]">
                 Admin Email
               </label>
               <input
@@ -266,7 +266,7 @@ export function AdminPage() {
               />
             </div>
             <div>
-              <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#595959]">
+              <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#262626]">
                 Password
               </label>
               <input
@@ -286,7 +286,7 @@ export function AdminPage() {
             </button>
           </form>
 
-          <div className="mt-6 border-t border-[#e5e5e5] pt-4 text-[11px] leading-relaxed text-[#595959]">
+          <div className="mt-6 border-t border-[#e5e5e5] pt-4 text-[11px] leading-relaxed text-[#262626]">
             Demo credentials:
             <br />
             Email: <span className="font-medium text-black">{ADMIN_EMAIL}</span>
@@ -310,7 +310,7 @@ export function AdminPage() {
           <h1 className="font-display text-3xl font-bold tracking-tight text-black">
             Admin Dashboard
           </h1>
-          <p className="mt-1 text-[13px] text-[#595959]">
+          <p className="mt-1 text-[13px] text-[#262626]">
             Manage inventory, homepage content, and your Facebook Messenger order
             link.
           </p>
@@ -334,7 +334,7 @@ export function AdminPage() {
           { label: 'Sold Out', value: stats.soldOut },
         ].map((s) => (
           <div key={s.label} className="border border-[#e5e5e5] p-5">
-            <span className="block text-[11px] uppercase tracking-[0.1em] text-[#595959]">
+            <span className="block text-[11px] uppercase tracking-[0.1em] text-[#262626]">
               {s.label}
             </span>
             <span className="tabular-nums mt-2 block font-display text-3xl font-bold text-black">
@@ -363,7 +363,7 @@ export function AdminPage() {
               'border-b-2 pb-3 text-[12px] font-semibold uppercase tracking-[0.12em] transition-colors',
               tab === t.id
                 ? 'border-black text-black'
-                : 'border-transparent text-[#595959] hover:text-black'
+                : 'border-transparent text-[#262626] hover:text-black'
             )}
           >
             {t.label}
@@ -377,7 +377,7 @@ export function AdminPage() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative max-w-sm flex-1">
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777777]"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#333333]"
                 strokeWidth={1.6}
               />
               <input
@@ -400,7 +400,7 @@ export function AdminPage() {
 
           <div className="mt-6 overflow-x-auto border border-[#e5e5e5]">
             <table className="w-full min-w-[780px] text-left text-[13px]">
-              <thead className="border-b border-[#e5e5e5] bg-[#f5f5f5] text-[11px] uppercase tracking-[0.1em] text-[#595959]">
+              <thead className="border-b border-[#e5e5e5] bg-[#f5f5f5] text-[11px] uppercase tracking-[0.1em] text-[#262626]">
                 <tr>
                   <th className="px-4 py-3 font-medium">Piece</th>
                   <th className="px-4 py-3 font-medium">Size / Cond.</th>
@@ -422,13 +422,13 @@ export function AdminPage() {
                         />
                         <div>
                           <p className="font-medium text-black">{p.name}</p>
-                          <p className="text-[11px] text-[#777777]">
+                          <p className="text-[11px] text-[#333333]">
                             {p.brand} · {p.sku}
                           </p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-[#595959]">
+                    <td className="px-4 py-3 text-[#262626]">
                       <span className="font-medium text-black">{p.size}</span> ·{' '}
                       {p.condition}
                     </td>
@@ -460,7 +460,7 @@ export function AdminPage() {
                             'inline-flex items-center gap-1 border px-2 py-1 text-[10px] font-medium uppercase tracking-[0.06em]',
                             p.isFeatured
                               ? 'border-black bg-black text-white'
-                              : 'border-[#e5e5e5] text-[#595959] hover:border-black'
+                              : 'border-[#e5e5e5] text-[#262626] hover:border-black'
                           )}
                         >
                           <Star
@@ -476,7 +476,7 @@ export function AdminPage() {
                             'border px-2 py-1 text-[10px] font-medium uppercase tracking-[0.06em]',
                             p.isNewArrival
                               ? 'border-black bg-[#f5f5f5] text-black'
-                              : 'border-[#e5e5e5] text-[#777777] hover:border-black'
+                              : 'border-[#e5e5e5] text-[#333333] hover:border-black'
                           )}
                         >
                           New
@@ -525,7 +525,7 @@ export function AdminPage() {
             <h2 className="font-display text-lg font-bold text-black">
               Facebook Profile Ordering
             </h2>
-            <p className="mt-1 text-[13px] text-[#595959]">
+            <p className="mt-1 text-[13px] text-[#262626]">
               Every “Order on Facebook” button will open{' '}
               <code className="bg-[#f5f5f5] px-1.5 py-0.5 text-[12px] text-black">
                 https://www.facebook.com/{configDraft.messengerHandle || 'tradzskrt'}
@@ -533,7 +533,7 @@ export function AdminPage() {
               and copy the order details so customers can click Message and paste.
             </p>
             <div className="mt-4">
-              <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#595959]">
+              <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#262626]">
                 Facebook Page Username or m.me Link
               </label>
               <input
@@ -572,7 +572,7 @@ export function AdminPage() {
                 Show top announcement bar
               </label>
               <div>
-                <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#595959]">
+                <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#262626]">
                   Announcement Text
                 </label>
                 <input
@@ -597,7 +597,7 @@ export function AdminPage() {
             </h2>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#595959]">
+                <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#262626]">
                   Hero Image URL
                 </label>
                 <input
@@ -610,7 +610,7 @@ export function AdminPage() {
                 />
               </div>
               <div>
-                <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#595959]">
+                <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#262626]">
                   Brand Headline
                 </label>
                 <input
@@ -623,7 +623,7 @@ export function AdminPage() {
                 />
               </div>
               <div>
-                <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#595959]">
+                <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#262626]">
                   CTA Button Label
                 </label>
                 <input
@@ -639,7 +639,7 @@ export function AdminPage() {
                 />
               </div>
               <div className="sm:col-span-2">
-                <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#595959]">
+                <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#262626]">
                   Editorial Quote
                 </label>
                 <input
@@ -652,7 +652,7 @@ export function AdminPage() {
                 />
               </div>
               <div className="sm:col-span-2">
-                <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#595959]">
+                <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#262626]">
                   Subtitle
                 </label>
                 <input
@@ -677,7 +677,7 @@ export function AdminPage() {
             </h2>
             <div className="mt-4 space-y-4">
               <div>
-                <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#595959]">
+                <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#262626]">
                   Image URL
                 </label>
                 <input
@@ -693,7 +693,7 @@ export function AdminPage() {
                 />
               </div>
               <div>
-                <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#595959]">
+                <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#262626]">
                   Headline
                 </label>
                 <input
@@ -709,7 +709,7 @@ export function AdminPage() {
                 />
               </div>
               <div>
-                <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#595959]">
+                <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#262626]">
                   Body Copy
                 </label>
                 <textarea
@@ -762,7 +762,7 @@ export function AdminPage() {
             <form onSubmit={handleSaveProduct} className="mt-6 space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#595959]">
+                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#262626]">
                     Product Name *
                   </label>
                   <input
@@ -773,7 +773,7 @@ export function AdminPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#595959]">
+                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#262626]">
                     Brand
                   </label>
                   <input
@@ -783,7 +783,7 @@ export function AdminPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#595959]">
+                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#262626]">
                     SKU
                   </label>
                   <input
@@ -793,7 +793,7 @@ export function AdminPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#595959]">
+                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#262626]">
                     Price (₱) *
                   </label>
                   <input
@@ -806,7 +806,7 @@ export function AdminPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#595959]">
+                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#262626]">
                     Original Retail Price (₱)
                   </label>
                   <input
@@ -819,7 +819,7 @@ export function AdminPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#595959]">
+                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#262626]">
                     Collection
                   </label>
                   <select
@@ -840,7 +840,7 @@ export function AdminPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#595959]">
+                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#262626]">
                     Clothing Type
                   </label>
                   <select
@@ -868,7 +868,7 @@ export function AdminPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#595959]">
+                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#262626]">
                     Size
                   </label>
                   <select
@@ -886,7 +886,7 @@ export function AdminPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#595959]">
+                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#262626]">
                     Condition
                   </label>
                   <select
@@ -912,7 +912,7 @@ export function AdminPage() {
                   </select>
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#595959]">
+                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#262626]">
                     Image URLs (one per line: first is main, second is hover)
                   </label>
                   <textarea
@@ -926,7 +926,7 @@ export function AdminPage() {
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#595959]">
+                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#262626]">
                     Description
                   </label>
                   <textarea
@@ -939,7 +939,7 @@ export function AdminPage() {
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#595959]">
+                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#262626]">
                     Condition Note
                   </label>
                   <input
@@ -951,7 +951,7 @@ export function AdminPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#595959]">
+                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#262626]">
                     Chest / Waist
                   </label>
                   <input
@@ -962,7 +962,7 @@ export function AdminPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#595959]">
+                  <label className="text-[11px] uppercase tracking-[0.1em] text-[#262626]">
                     Length
                   </label>
                   <input

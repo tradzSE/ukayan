@@ -40,7 +40,7 @@ export function CartPage() {
           <h1 className="font-display text-3xl font-bold tracking-tight text-black sm:text-4xl">
             Order Bag
           </h1>
-          <p className="tabular-nums mt-2 text-[14px] text-[#595959]">
+          <p className="tabular-nums mt-2 text-[14px] text-[#262626]">
             {items.reduce((s, i) => s + i.quantity, 0)} piece(s) selected to order
             via Facebook Messenger.
           </p>
@@ -49,7 +49,7 @@ export function CartPage() {
           <button
             type="button"
             onClick={clearCart}
-            className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#595959] underline hover:text-black"
+            className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#262626] underline hover:text-black"
           >
             Clear Bag
           </button>
@@ -58,11 +58,11 @@ export function CartPage() {
 
       {items.length === 0 ? (
         <div className="mt-10 flex flex-col items-center justify-center border border-[#e5e5e5] px-6 py-24 text-center">
-          <ShoppingBag className="h-8 w-8 text-[#777777]" strokeWidth={1.3} />
+          <ShoppingBag className="h-8 w-8 text-[#333333]" strokeWidth={1.3} />
           <h2 className="mt-4 font-display text-xl font-semibold text-black">
             Your order bag is empty
           </h2>
-          <p className="mt-2 max-w-sm text-[13px] text-[#595959]">
+          <p className="mt-2 max-w-sm text-[13px] text-[#262626]">
             Add multiple pieces here to send one combined order message, or order
             any item directly from its product page.
           </p>
@@ -93,7 +93,7 @@ export function CartPage() {
                 <div className="flex flex-1 flex-col justify-between">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="text-[11px] uppercase tracking-[0.1em] text-[#777777]">
+                      <p className="text-[11px] uppercase tracking-[0.1em] text-[#333333]">
                         {product.brand} · {product.sku}
                       </p>
                       <Link
@@ -102,7 +102,7 @@ export function CartPage() {
                       >
                         {product.name}
                       </Link>
-                      <p className="mt-1 font-sans text-[12px] font-normal text-[#595959]">
+                      <p className="mt-1 font-sans text-[12px] font-normal text-[#262626]">
                         Size {product.size} · {product.condition}
                       </p>
                     </div>
@@ -137,7 +137,7 @@ export function CartPage() {
                     <button
                       type="button"
                       onClick={() => removeFromCart(product.id)}
-                      className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.1em] text-[#595959] hover:text-black"
+                      className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.1em] text-[#262626] hover:text-black"
                     >
                       <Trash2 className="h-3.5 w-3.5" strokeWidth={1.6} />
                       Remove
@@ -154,7 +154,7 @@ export function CartPage() {
               <h2 className="font-display text-lg font-bold text-black">
                 Ready to Order?
               </h2>
-              <p className="mt-2 text-[13px] leading-relaxed text-[#595959]">
+              <p className="mt-2 text-[13px] leading-relaxed text-[#262626]">
                 No account or checkout form needed. Send this exact list to our
                 Facebook Messenger page and we’ll confirm availability, shipping
                 fee, and payment details directly.
@@ -187,7 +187,7 @@ export function CartPage() {
 
               <Link
                 to="/shop"
-                className="mt-3 block text-center text-[11px] font-medium uppercase tracking-[0.1em] text-[#595959] underline hover:text-black"
+                className="mt-3 block text-center text-[11px] font-medium uppercase tracking-[0.1em] text-[#262626] underline hover:text-black"
               >
                 Continue Browsing
               </Link>

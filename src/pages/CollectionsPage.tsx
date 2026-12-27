@@ -48,7 +48,7 @@ export function CollectionsPage() {
 
           <nav
             aria-label="Breadcrumb"
-            className="hidden items-center gap-2 font-sans text-[12px] text-[#595959] sm:flex"
+            className="hidden items-center gap-2 font-sans text-[12px] text-[#262626] sm:flex"
           >
             <Link to="/" className="hover:text-black">
               Home
@@ -68,7 +68,7 @@ export function CollectionsPage() {
             <h1 className="font-sans text-3xl font-bold tracking-[-0.025em] text-black sm:text-5xl">
               {collection.name}
             </h1>
-            <p className="mt-4 max-w-xl font-sans text-[14px] leading-relaxed text-[#595959] sm:text-[15px]">
+            <p className="mt-4 max-w-xl font-sans text-[14px] leading-relaxed text-[#262626] sm:text-[15px]">
               {collection.editorialNote}
             </p>
             <div className="mt-5 inline-flex items-center rounded-full bg-[#f5f5f5] px-3.5 py-1.5 font-sans text-[12px] font-medium tabular-nums text-black">
@@ -86,7 +86,7 @@ export function CollectionsPage() {
 
         {items.length === 0 ? (
           <div className="mt-12 border border-[#e5e5e5] px-6 py-20 text-center">
-            <p className="font-sans text-[14px] text-[#595959]">
+            <p className="font-sans text-[14px] text-[#262626]">
               No pieces currently in this collection. Check back on the next drop.
             </p>
             <Link
@@ -123,7 +123,7 @@ export function CollectionsPage() {
         <h1 className="font-display text-3xl font-bold tracking-tight text-black sm:text-4xl">
           Collections
         </h1>
-        <p className="mt-2 max-w-xl text-[14px] text-[#595959]">
+        <p className="mt-2 max-w-xl text-[14px] text-[#262626]">
           Explore ThriftVille by aesthetic and silhouette. Curated drops updated
           weekly.
         </p>
@@ -149,11 +149,11 @@ export function CollectionsPage() {
                 <h2 className="font-display text-xl font-semibold text-black">
                   {col.name}
                 </h2>
-                <span className="tabular-nums text-[11px] uppercase tracking-[0.1em] text-[#595959]">
+                <span className="tabular-nums text-[11px] uppercase tracking-[0.1em] text-[#262626]">
                   {count} pieces
                 </span>
               </div>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-[#595959]">
+              <p className="mt-1.5 text-[13px] leading-relaxed text-[#262626]">
                 {col.shortDescription}
               </p>
               <span className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-black group-hover:underline">

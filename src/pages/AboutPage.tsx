@@ -12,7 +12,7 @@ export function AboutPage() {
             </h1>
           </div>
           <div className="lg:col-span-5">
-            <p className="text-[15px] leading-relaxed text-[#595959]">
+            <p className="text-[15px] leading-relaxed text-[#262626]">
               ThriftVille is an independent online clothing store built around a
               simple conviction: the best garments in your rotation do not have to
               be brand new. They just need to be worth wearing again.
@@ -36,7 +36,7 @@ export function AboutPage() {
               <h2 className="font-display text-xl font-bold text-black">
                 Single Inventory
               </h2>
-              <p className="mt-3 text-[14px] leading-relaxed text-[#595959]">
+              <p className="mt-3 text-[14px] leading-relaxed text-[#262626]">
                 We are not an open marketplace. Every jacket, hoodie, tee, and pair
                 of denim is sourced, inspected, and sold directly by ThriftVille,
                 never drop-shipped or outsourced.
@@ -46,7 +46,7 @@ export function AboutPage() {
               <h2 className="font-display text-xl font-bold text-black">
                 Measured & Honesty Graded
               </h2>
-              <p className="mt-3 text-[14px] leading-relaxed text-[#595959]">
+              <p className="mt-3 text-[14px] leading-relaxed text-[#262626]">
                 Every piece is cleaned, steamed, measured flat in inches, and
                 assigned a clear condition grade alongside candid inspection notes
                 so there are no surprises when you unbox.
@@ -56,7 +56,7 @@ export function AboutPage() {
               <h2 className="font-display text-xl font-bold text-black">
                 Small Drops, Lasting Utility
               </h2>
-              <p className="mt-3 text-[14px] leading-relaxed text-[#595959]">
+              <p className="mt-3 text-[14px] leading-relaxed text-[#262626]">
                 Instead of chasing endless volume, we release tight, cohesive edits
                 across sportswear, streetwear, vintage outerwear, and everyday
                 staples meant to stay in your wardrobe for years.

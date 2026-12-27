@@ -24,7 +24,7 @@ export function ContactPage() {
         <h1 className="font-display text-3xl font-bold tracking-tight text-black sm:text-4xl">
           Contact & Store Policies
         </h1>
-        <p className="mt-2 max-w-xl text-[14px] text-[#595959]">
+        <p className="mt-2 max-w-xl text-[14px] text-[#262626]">
           Questions about measurements, shipping, or an existing order? Reach out
           directly. We respond within one business day.
         </p>
@@ -44,7 +44,7 @@ export function ContactPage() {
           )}
           <form onSubmit={handleSubmit} className="mt-5 space-y-4">
             <div>
-              <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#595959]">
+              <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#262626]">
                 Name
               </label>
               <input
@@ -56,7 +56,7 @@ export function ContactPage() {
               />
             </div>
             <div>
-              <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#595959]">
+              <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#262626]">
                 Email
               </label>
               <input
@@ -68,7 +68,7 @@ export function ContactPage() {
               />
             </div>
             <div>
-              <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#595959]">
+              <label className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#262626]">
                 Message
               </label>
               <textarea
@@ -90,7 +90,7 @@ export function ContactPage() {
         </div>
 
         {/* Policies */}
-        <div className="space-y-8 text-[14px] leading-relaxed text-[#595959] lg:col-span-6">
+        <div className="space-y-8 text-[14px] leading-relaxed text-[#262626] lg:col-span-6">
           <div id="shipping" className="scroll-mt-24 border-b border-[#e5e5e5] pb-6">
             <h2 className="font-display text-lg font-bold text-black">
               Shipping Information
