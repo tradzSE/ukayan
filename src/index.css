@@ -1,0 +1,363 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Inter", system-ui, -apple-system, sans-serif;
+  --font-logo: "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-editorial: "Inter", system-ui, -apple-system, sans-serif;
+
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-surface: #f5f5f5;
+  --color-line: #e5e5e5;
+  --color-muted: #595959;
+  --color-subtle: #777777;
+
+  /* shadcn semantic tokens (mapped to ThriftVille strict B&W palette) */
+  --color-background: #ffffff;
+  --color-foreground: #000000;
+  --color-muted-foreground: #595959;
+  --color-border: #e5e5e5;
+  --color-card: #ffffff;
+  --color-card-foreground: #000000;
+  --color-ring: #000000;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #000000;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  h1 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  nav {
+    font-family: var(--font-sans);
+    font-weight: 500;
+  }
+
+  input, select, textarea {
+    font-family: var(--font-sans);
+    font-weight: 400;
+  }
+
+  button {
+    font-family: var(--font-sans);
+    font-weight: 600;
+  }
+
+  footer {
+    font-family: var(--font-sans);
+    font-weight: 400;
+  }
+
+  ::selection {
+    background-color: #000000;
+    color: #ffffff;
+  }
+
+  *:focus-visible {
+    outline: 1px solid #000000;
+    outline-offset: 2px;
+  }
+
+  input, select, textarea {
+    caret-color: #000000;
+  }
+
+  a {
+    text-underline-offset: 4px;
+  }
+}
+
+/* Subtle minimalist monochrome scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #000000;
+}
+
+/* Editorial typography utilities */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-logo {
+  font-family: var(--font-logo);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth product image hover transitions */
+.product-card-media .img-primary {
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card-media .img-secondary {
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-card:hover .product-card-media .img-primary.has-alt {
+    opacity: 0;
+  }
+
+  .product-card:hover .product-card-media .img-primary {
+    transform: scale(1.03);
+  }
+
+  .product-card:hover .product-card-media .img-secondary {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+
+  .product-card:hover .quick-action-bar {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Clean utility for hiding scrollbars on horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle page transition */
+@keyframes fade-in-subtle {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in-subtle 360ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Nike-inspired athletic retail motion system */
+:root {
+  --ease-athletic: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Scroll reveal block */
+.reveal-block {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 640ms var(--ease-athletic),
+    transform 640ms var(--ease-athletic);
+  will-change: opacity, transform;
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero entrance settle */
+@keyframes hero-image-settle {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.animate-hero-image {
+  animation: hero-image-settle 1100ms var(--ease-athletic) both;
+}
+
+@keyframes hero-text-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-rise {
+  animation: hero-text-rise 720ms var(--ease-athletic) both;
+}
+
+.hero-delay-1 {
+  animation-delay: 80ms;
+}
+
+.hero-delay-2 {
+  animation-delay: 180ms;
+}
+
+.hero-delay-3 {
+  animation-delay: 280ms;
+}
+
+.hero-delay-4 {
+  animation-delay: 380ms;
+}
+
+/* Drawer & panel slide transitions */
+@keyframes drawer-slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-left {
+  animation: drawer-slide-in 320ms var(--ease-athletic) both;
+}
+
+@keyframes panel-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-drop {
+  animation: panel-drop-in 260ms var(--ease-athletic) both;
+}
+
+@keyframes modal-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-in {
+  animation: modal-zoom-in 280ms var(--ease-athletic) both;
+}
+
+/* Wishlist heart pop micro-interaction */
+@keyframes heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.26);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-heart-pop {
+  animation: heart-pop 320ms var(--ease-athletic);
+}
+
+/* Tactile press feedback for desktop & mobile touch */
+button:not(:disabled),
+a[class*="bg-black"],
+a[class*="bg-white"] {
+  transition: background-color 200ms var(--ease-athletic),
+    color 200ms var(--ease-athletic),
+    border-color 200ms var(--ease-athletic),
+    transform 160ms var(--ease-athletic),
+    opacity 200ms var(--ease-athletic);
+}
+
+button:not(:disabled):active,
+a[class*="bg-black"]:active,
+a[class*="bg-white"]:active {
+  transform: scale(0.97);
+}
+
+/* Sharp underline hover reveal for nav links */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1.5px;
+  background-color: #000000;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 260ms var(--ease-athletic);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline.is-active::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-block {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
