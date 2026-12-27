@@ -140,6 +140,11 @@ export function ShopPage() {
     });
 
     return [...list].sort((a, b) => {
+      // Always keep Sold Out pieces at the bottom so in-stock items appear first
+      const aSold = a.availability === 'Sold Out' ? 1 : 0;
+      const bSold = b.availability === 'Sold Out' ? 1 : 0;
+      if (aSold !== bSold) return aSold - bSold;
+
       switch (sort) {
         case 'price-asc':
           return a.price - b.price;

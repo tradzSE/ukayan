@@ -43,6 +43,7 @@ export function ProductDetailPage() {
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [openAccordions, setOpenAccordions] = useState<AccordionKey[]>([
     'details',
@@ -368,9 +369,13 @@ export function ProductDetailPage() {
                 <div>
                   <div className="mb-2 flex items-center justify-between text-[14px]">
                     <span className="font-medium text-black">Available Size</span>
-                    <span className="text-[12px] text-[#262626]">
-                      One-of-one piece
-                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSizeGuideOpen(true)}
+                      className="text-[12px] font-medium text-black underline underline-offset-4 hover:opacity-70"
+                    >
+                      Size Guide
+                    </button>
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
                     <div className="flex h-12 items-center justify-center rounded-md border-[1.5px] border-black bg-white text-[14px] font-medium text-black">
@@ -684,6 +689,72 @@ export function ProductDetailPage() {
           )}
         </div>
       </div>
+
+      {/* Size Guide Modal */}
+      {sizeGuideOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Flat measurement size guide"
+          onClick={() => setSizeGuideOpen(false)}
+        >
+          <div
+            className="animate-modal-in relative w-full max-w-md bg-white p-6 sm:p-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setSizeGuideOpen(false)}
+              aria-label="Close size guide"
+              className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full text-black hover:bg-[#f5f5f5]"
+            >
+              <X className="h-4 w-4" strokeWidth={1.8} />
+            </button>
+
+            <h2 className="font-sans text-xl font-semibold tracking-[-0.02em] text-black">
+              Flat Measurement Guide
+            </h2>
+            <p className="mt-2 font-sans text-[13px] leading-relaxed text-[#262626]">
+              Vintage and secondhand sizes vary by brand and era. Always compare
+              these flat measurements (in inches) against a favorite piece you
+              already own.
+            </p>
+
+            <div className="mt-5 divide-y divide-[#e5e5e5] border-y border-[#e5e5e5] text-[13px]">
+              <div className="py-3">
+                <p className="font-semibold text-black">Chest (Pit-to-Pit)</p>
+                <p className="mt-0.5 text-[#262626]">
+                  Measured straight across from left armpit seam to right armpit
+                  seam while laid flat.
+                </p>
+              </div>
+              <div className="py-3">
+                <p className="font-semibold text-black">Length</p>
+                <p className="mt-0.5 text-[#262626]">
+                  Measured straight down from the highest shoulder seam next to
+                  the collar to the bottom hem.
+                </p>
+              </div>
+              <div className="py-3">
+                <p className="font-semibold text-black">Waist (Bottoms)</p>
+                <p className="mt-0.5 text-[#262626]">
+                  Measured across the top waistband laid flat, then doubled for
+                  total waist size.
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setSizeGuideOpen(false)}
+              className="mt-6 w-full rounded-full bg-black py-3 font-sans text-[13px] font-semibold text-white hover:bg-[#222222]"
+            >
+              Got It
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Lightbox Modal */}
       {lightboxOpen && (

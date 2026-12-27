@@ -103,9 +103,11 @@ export function HomePage() {
                       {brand.name}
                     </span>
                   )}
-                  <span className="tabular-nums mt-2 font-sans text-[11px] font-medium text-[#262626] transition-colors group-hover:text-white/80">
-                    {count} {count === 1 ? 'piece' : 'pieces'}
-                  </span>
+                  {count > 0 && (
+                    <span className="tabular-nums mt-2 font-sans text-[11px] font-medium text-[#262626] transition-colors group-hover:text-white/80">
+                      {count} {count === 1 ? 'piece' : 'pieces'}
+                    </span>
+                  )}
                 </Link>
               </Reveal>
             );
@@ -173,6 +175,43 @@ export function HomePage() {
               </Link>
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* How to Order Strip */}
+      <section className="border-t border-[#e5e5e5] bg-white">
+        <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-10">
+          <div className="grid grid-cols-1 divide-y divide-[#e5e5e5] border border-[#e5e5e5] md:grid-cols-3 md:divide-x md:divide-y-0">
+            {[
+              {
+                step: '01',
+                title: 'Pick a piece',
+                body: 'Browse curated one-of-one finds with real flat measurements.',
+              },
+              {
+                step: '02',
+                title: 'Tap Order on Facebook',
+                body: 'Your selected item details are copied automatically for you.',
+              },
+              {
+                step: '03',
+                title: 'Paste and confirm',
+                body: 'Send the message on Facebook to lock in availability and shipping.',
+              },
+            ].map((item) => (
+              <div key={item.step} className="flex flex-col gap-1.5 p-6">
+                <span className="tabular-nums font-sans text-[11px] font-semibold tracking-[0.12em] text-[#262626]">
+                  {item.step}
+                </span>
+                <h3 className="font-sans text-[15px] font-semibold text-black">
+                  {item.title}
+                </h3>
+                <p className="font-sans text-[13px] leading-relaxed text-[#262626]">
+                  {item.body}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
