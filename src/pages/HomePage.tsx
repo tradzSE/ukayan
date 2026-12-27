@@ -70,16 +70,16 @@ export function HomePage() {
 
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-5">
           {[
-            { name: 'Nike', logo: 'https://cdn.simpleicons.org/nike/000000', logoClass: 'h-7 w-auto' },
-            { name: 'Jordan', logo: 'https://cdn.simpleicons.org/jordan/000000', logoClass: 'h-8 w-auto' },
-            { name: 'Carhartt' },
+            { name: 'Nike', logo: '/images/brands/nike.svg', logoClass: 'h-7 w-auto' },
+            { name: 'Jordan', logo: '/images/brands/jordan.svg', logoClass: 'h-9 w-auto' },
+            { name: 'Carhartt', logo: '/images/brands/carhartt.svg', logoClass: 'h-9 w-auto' },
             { name: 'Dickies' },
             { name: 'BAPE' },
-            { name: 'Supreme' },
-            { name: 'Champion' },
-            { name: 'Mizuno' },
-            { name: 'Stussy' },
-            { name: 'Uniqlo U', logo: 'https://cdn.simpleicons.org/uniqlo/000000', logoClass: 'h-7 w-auto' },
+            { name: 'Supreme', logo: '/images/brands/supreme.svg', logoClass: 'h-7 w-auto' },
+            { name: 'Champion', logo: '/images/brands/champion.svg', logoClass: 'h-7 w-auto' },
+            { name: 'Mizuno', logo: '/images/brands/mizuno.svg', logoClass: 'h-6 w-auto' },
+            { name: 'Stussy', logo: '/images/brands/stussy.svg', logoClass: 'h-8 w-auto' },
+            { name: 'Uniqlo U', logo: '/images/brands/uniqlo.svg', logoClass: 'h-8 w-auto' },
           ].map((brand, idx) => {
             const count = products.filter(
               (p) => p.brand.toLowerCase() === brand.name.toLowerCase()
@@ -96,16 +96,10 @@ export function HomePage() {
                       src={brand.logo}
                       alt={brand.name}
                       loading="lazy"
-                      className={`${brand.logoClass ?? 'h-7 w-auto'} object-contain transition duration-200 group-hover:invert`}
+                      className={`${brand.logoClass ?? 'h-7 w-auto'} max-w-[120px] object-contain brightness-0 transition duration-200 group-hover:invert`}
                     />
                   ) : (
-                    <span
-                      className={
-                        brand.name === 'Supreme'
-                          ? 'bg-black px-2 py-0.5 font-sans text-[14px] font-bold italic tracking-[-0.02em] text-white transition-colors group-hover:bg-white group-hover:text-black'
-                          : 'font-sans text-[15px] font-bold uppercase tracking-[0.05em] text-black transition-colors group-hover:text-white sm:text-[16px]'
-                      }
-                    >
+                    <span className="font-sans text-[16px] font-bold uppercase tracking-[0.04em] text-black transition-colors group-hover:text-white sm:text-[17px]">
                       {brand.name}
                     </span>
                   )}
